@@ -126,10 +126,10 @@ Les documents PDF PAM–SONAGESS ne sont pas redistribués dans ce dépôt. Les 
 
 ## Rapport et citation
 
-Le rapport ODD+D est rédigé en LaTeX dans `rapport/latex/`. Pour compiler avec TeXstudio, sélectionner **XeLaTeX** comme compilateur et garder le dépôt à son emplacement (la page de garde utilise une figure dans `figures/`).
+Le rapport ODD+D est rédigé en LaTeX dans `rapport/latex/`. Pour compiler avec TeXstudio, sélectionner **XeLaTeX** comme compilateur et garder le dépôt à son emplacement.
 
 Si vous réutilisez le projet, citez le dépôt et le rapport ODD+D. Les métadonnées provisoires se trouvent dans [`CITATION.cff`](CITATION.cff). Le code et la documentation originaux sont sous [licence MIT](LICENSE) ; cette licence ne modifie pas les droits des bulletins sources ni des éventuels contenus de tiers.
 
 ## Auteur et outils
 
-Projet de cours d’IA agentique (EPO), auteur : Hermann. Le modèle est développé en GAML pour GAMA ; les outils d’extraction, de génération des politiques et d’analyse sont en Python.
+Projet d’IA agentique, auteur : Hermann BAKOUAN. Le modèle est développé en GAML pour GAMA ; les outils d’extraction, de génération des politiques et d’analyse sont en Python.

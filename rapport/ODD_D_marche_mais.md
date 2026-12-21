@@ -153,6 +153,17 @@ pour cycle = 0 .. 103 :
 - `gama/includes/table_decisions_llm.csv` : table des 81 états × 4 profils (`llm_1`, `llm_2`, `llm_3`, `ensemble`) générée via OpenRouter.
 - Pour limiter les coûts en développement, le profil NVIDIA du générateur utilise `nvidia/nemotron-3.5-super-vl:free` (gratuit) ; il remplace le profil Google/Gemini payant. Les identifiants configurés et réellement servis sont consignés dans `results/journal_multi_llm.jsonl`.
 
+#### Résumé descriptif des politiques générées
+
+La génération actuelle a produit 243 réponses valides, soit 81 états pour chacun des trois profils LLM, sans repli. Le profil `ensemble` est ensuite calculé par médiane des propositions des trois modèles pour chaque état. Le tableau ci-dessous présente les moyennes des décisions sur les 81 états ; il décrit les politiques générées et ne constitue pas un résultat des simulations GAMA.
+
+| Profil | Marge cible moyenne | Fraction de capital moyenne | Taux de déstockage moyen |
+| :--- | ---: | ---: | ---: |
+| `llm_1` (NVIDIA Nemotron gratuit) | 15,2 % | 51,2 % | 32,0 % |
+| `llm_2` (OpenAI GPT-4o-mini) | 20,1 % | 62,5 % | 19,0 % |
+| `llm_3` (Meta Llama 3.3 70B) | 16,4 % | 37,9 % | 55,9 % |
+| `ensemble` | 17,2 % | 47,7 % | 31,8 % |
+
 ### III.iv Submodels & Paramètres
 
 #### III.iv.a Équations des sous-modèles

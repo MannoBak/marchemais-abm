@@ -624,6 +624,26 @@ Details}\label{iii.i-implementation-details}
   \texttt{results/journal\_multi\_llm.jsonl}.
 \end{itemize}
 
+\subsubsection{Résumé descriptif des politiques générées}
+
+La génération actuelle a produit 243 réponses valides, soit 81 états pour chacun des trois profils LLM, sans repli. Le profil \texttt{ensemble} est ensuite calculé par médiane des propositions des trois modèles pour chaque état. Le tableau ci-dessous présente les moyennes des décisions sur les 81 états ; il décrit les politiques générées et ne constitue pas un résultat des simulations GAMA.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Profil & Marge cible moyenne & Fraction de capital moyenne & Taux de déstockage moyen \\
+\midrule
+\texttt{llm\_1} (NVIDIA Nemotron gratuit) & 15,2\% & 51,2\% & 32,0\% \\
+\texttt{llm\_2} (OpenAI GPT-4o-mini) & 20,1\% & 62,5\% & 19,0\% \\
+\texttt{llm\_3} (Meta Llama 3.3 70B) & 16,4\% & 37,9\% & 55,9\% \\
+\texttt{ensemble} & 17,2\% & 47,7\% & 31,8\% \\
+\bottomrule
+\end{tabular}
+\caption{Moyennes des politiques Multi-LLM sur les 81 états discrets. Ces décisions ne sont pas des résultats de simulation.}
+\end{table}
+
 \subsection{III.iv Submodels \&
 Paramètres}\label{iii.iv-submodels-paramuxe8tres}
 

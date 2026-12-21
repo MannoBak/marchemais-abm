@@ -67,6 +67,8 @@ Le générateur met en cache les réponses réussies par modèle et par état. P
 
 Dans la configuration du dépôt, `llm_1` utilise `nvidia/nemotron-3.5-super-vl:free`, `llm_2` utilise `openai/gpt-4o-mini` et `llm_3` utilise `meta-llama/llama-3.3-70b-instruct`. Ces identifiants sont des valeurs de configuration, pas une garantie de disponibilité, de tarif ou de comportement futurs. Pour rendre une génération publiable, noter le modèle servi retourné par le fournisseur et les paramètres de la requête.
 
+La génération actuelle a terminé avec 243 réponses valides sur 243 et aucun repli. Les décisions moyennes par profil sont reportées dans le rapport ODD+D. Pour les simulations, GAMA charge la table CSV versionnée dans le dépôt ; il ne réinterroge pas les modèles.
+
 ## Résultats et analyse
 
 GAMA écrit les fichiers dans `results/runs/` :

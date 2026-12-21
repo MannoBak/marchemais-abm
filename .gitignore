@@ -1,0 +1,31 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Métadonnées locales du workspace Eclipse/GAMA
+gama/.metadata/
+gama/.project
+gama/.settings/
+gama/.built_in_models_*
+gama/.gama_application_workspace
+
+# Sorties reproductibles volumineuses ou propres à une machine
+results/runs/
+results/journal_multi_llm.jsonl
+
+# Fichiers intermédiaires LaTeX (le PDF final peut être conservé)
+rapport/latex/*.aux
+rapport/latex/*.bbl
+rapport/latex/*.blg
+rapport/latex/*.fdb_latexmk
+rapport/latex/*.fls
+rapport/latex/*.log
+rapport/latex/*.out
+rapport/latex/*.synctex.gz
+rapport/latex/*.toc
+rapport/latex/rapport_odd_d_marche_mais.pdf

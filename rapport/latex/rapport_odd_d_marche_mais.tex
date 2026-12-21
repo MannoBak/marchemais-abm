@@ -1,0 +1,730 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  french,
+]{article}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Modélisation multi-agents du marché du maïs blanc au Burkina Faso},
+  pdfauthor={Hermann},
+  pdflang={fr-FR},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\definecolor{MarcheNavy}{HTML}{17324D}
+\definecolor{MarcheGold}{HTML}{D7A82A}
+\definecolor{MarcheGreen}{HTML}{58745C}
+\definecolor{MarchePale}{HTML}{F3F5F2}
+
+\title{Modélisation multi-agents du marché du maïs blanc au Burkina Faso}
+\author{Hermann}
+\date{Décembre 2026}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.25cm}
+\noindent\color{MarcheNavy}\rule{\linewidth}{1.2pt}\\[0.55cm]
+\noindent\begin{minipage}[t]{0.63\textwidth}
+  {\large\bfseries EPO}\par
+  {\small Projet d'intelligence artificielle agentique}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\raggedleft
+  {\small\color{MarcheGreen}RAPPORT DE MODÉLISATION}\par
+  {\small Protocole ODD+D}
+\end{minipage}
+
+\vspace{1.25cm}
+\noindent\colorbox{MarcheNavy}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{0.8cm}\hspace{0.7cm}%
+    \begin{minipage}{0.88\linewidth}
+      {\color{MarcheGold}\large\bfseries SYSTÈMES MULTI-AGENTS \textbullet\ MARCHÉS AGRICOLES}\par
+      \vspace{0.55cm}
+      {\color{white}\fontsize{27}{33}\selectfont\bfseries
+      Modélisation du marché du maïs blanc}\par
+      \vspace{0.3cm}
+      {\color{white}\Large Burkina Faso}\par
+      \vspace{0.55cm}
+      {\color{white!82}\large Traders à règles et stratégies Multi-LLM}\par
+      \vspace{0.75cm}
+      {\color{MarcheGold}\rule{2.2cm}{2.2pt}}\par
+      \vspace{0.15cm}
+      {\color{white!80}\normalsize Description ODD+D, implémentation GAMA et analyse sous Python}
+    \end{minipage}\hspace{0.7cm}\vspace{0.8cm}%
+  }}
+
+\vspace{0.65cm}
+\begin{center}
+\IfFileExists{../../figures/fig01_saisonnalite_mais.png}{%
+  \includegraphics[width=0.96\textwidth,height=6.0cm,keepaspectratio]{../../figures/fig01_saisonnalite_mais.png}%
+}{%
+  \colorbox{MarchePale}{\parbox[c][4cm][c]{0.9\textwidth}{\centering
+  \color{MarcheGreen}\Large Marchés, saisonnalité et décisions des agents}}%
+}
+\end{center}
+\vspace{0.2cm}
+\begin{center}\small\color{MarcheGreen}
+  Prix observés et profils saisonniers du maïs blanc — données PAM–SONAGESS
+\end{center}
+
+\vfill
+\noindent\color{MarcheGold}\rule{\linewidth}{1.2pt}\\[0.35cm]
+\begin{minipage}[t]{0.48\textwidth}
+  {\small\color{MarcheGreen}\bfseries AUTEUR}\par
+  {\large Hermann}\par
+  {\small Projet du cours d'IA agentique (EPO)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\raggedleft
+  {\small\color{MarcheGreen}\bfseries ENVIRONNEMENT}\par
+  {\small GAMA 2025.6.4 \textbullet\ Python 3.12}\par
+  {\small Décembre 2026}
+\end{minipage}
+\end{titlepage}
+\setcounter{page}{1}
+
+\section{I. Overview (Vue
+d'ensemble)}\label{i.-overview-vue-densemble}
+
+\subsection{I.i Purpose (Objectif)}\label{i.i-purpose-objectif}
+
+\subsubsection{I.i.a Objectif de l'étude et questions de
+recherche}\label{i.i.a-objectif-de-luxe9tude-et-questions-de-recherche}
+
+Ce modèle à base d'agents (ABM) étudie l'effet de l'introduction
+d'intermédiaires automatisés (traders IA à règles et traders pilotés par
+une combinaison de grands modèles de langage --- \emph{Multi-LLM}) sur
+la formation des prix du maïs blanc, l'arbitrage spatial entre bassins
+de production et pôles urbains, la volatilité saisonnière et le revenu
+des petits producteurs dans un réseau stylisé de marchés céréaliers au
+Burkina Faso.
+
+Trois hypothèses exploratoires sont testées : - \textbf{H1 (Arbitrage
+spatial) :} L'augmentation de la proportion d'intermédiaires IA
+(\texttt{part\_ia}) modifie l'écart de prix entre la zone de production
+et les villes en supprimant le délai d'information. - \textbf{H2
+(Asymétrie d'information et revenus) :} L'effet sur le revenu cumulé des
+producteurs dépend de leur classe socio-économique (\texttt{pauvre},
+\texttt{moyen}, \texttt{aise}) et de leur accès à l'information
+(\texttt{informe}). - \textbf{H3 (Hétérogénéité cognitive Règles vs
+Multi-LLM) :} Des négociants guidés par des LLMs (individuels,
+hétérogènes ou agrégés en comité \emph{Ensemble}) adoptent des marges,
+engagements de capital et stratégies de déstockage distincts des agents
+à règles, affectant différemment la volatilité et les profits.
+
+Le modèle est jugé empiriquement réaliste s'il reproduit quatre motifs
+stylisés (\emph{Pattern-Oriented Modeling}) : - \textbf{P1 :} Baisse des
+prix à la récolte (octobre--décembre) et hausse en période de soudure
+(juin--septembre), corrélée à l'indice saisonnier PAM--SONAGESS ; -
+\textbf{P2 :} Ventes plus précoces (forte part des ventes pendant la
+récolte) et à prix moindre pour les producteurs contraints
+financièrement (\texttt{pauvre}) ; - \textbf{P3 :} Écart de prix positif
+et croissant avec la distance entre la zone de production et les villes
+(\texttt{Ouagadougou\ \textgreater{}\ Bobo-Dioulasso\ \textgreater{}\ Boucle\ du\ Mouhoun})
+; - \textbf{P4 :} Ordre de grandeur des prix cohérent avec les bulletins
+conjoints PAM--SONAGESS 2021--2023 (\textasciitilde190--220 FCFA/kg en
+zone de collecte, \textasciitilde250--265 FCFA/kg au Centre/Ouagadougou
+en janvier 2022--2023).
+
+\subsubsection{I.i.b Public cible}\label{i.i.b-public-cible}
+
+Chercheurs en systèmes multi-agents et économie agricole,
+enseignants/évaluateurs, et décideurs publics impliqués dans la
+régulation céréalière et la sécurité alimentaire (ex. SONAGESS, PAM).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{I.ii Entities, state variables, and scales (Entités,
+variables d'état et
+échelles)}\label{i.ii-entities-state-variables-and-scales-entituxe9s-variables-duxe9tat-et-uxe9chelles}
+
+\subsubsection{I.ii.a Types d'entités}\label{i.ii.a-types-dentituxe9s}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Entités spatiales / infrastructure :} \texttt{marche} (3
+  nœuds), \texttt{route} (2 arêtes reliant la production aux villes).
+\item
+  \textbf{Agents économiques (hiérarchie d'héritage \texttt{acteur} \ensuremath{\rightarrow}
+  sous-espèces) :}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{producteur} (150 agents) ;
+  \item
+    \texttt{acheteur} (50 agents : 20 à Ouagadougou, 20 à
+    Bobo-Dioulasso, 10 locaux) ;
+  \item
+    \texttt{trader} (10 agents, dotés du \texttt{skill:\ {[}moving{]}},
+    répartis en \texttt{trad}, \texttt{regle}, \texttt{llm\_1},
+    \texttt{llm\_2}, \texttt{llm\_3}, \texttt{ensemble},
+    \texttt{heterogene}) ;
+  \item
+    \texttt{regulateur\_sonagess} (1 agent institutionnel, activé dans
+    le scénario \texttt{S4}).
+  \end{itemize}
+\item
+  \textbf{Environnement (\texttt{global}) :} calendrier saisonnier,
+  forçages exogènes (\texttt{choc\_rendement},
+  \texttt{choc\_transport}), tables de décisions Multi-LLM.
+\end{enumerate}
+
+\subsubsection{I.ii.b Attributs (variables d'état et paramètres) et
+unités}\label{i.ii.b-attributs-variables-duxe9tat-et-paramuxe8tres-et-unituxe9s}
+
+Unités : \textbf{FCFA}, \textbf{kg}, \textbf{FCFA/kg}, \textbf{km},
+\textbf{semaine}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Entité
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variables d'état principales
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Paramètres clés
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{acteur} (classe mère) & \texttt{stock} (kg), \texttt{tresorerie}
+(FCFA), \texttt{revenu\_cumule}, \texttt{qte\_offre},
+\texttt{prix\_offre}, \texttt{qte\_demande}, \texttt{prix\_demande} &
+\texttt{taux\_perte\_specifique} (par semaine) \\
+\texttt{producteur} & \texttt{classe}
+(\texttt{pauvre}/\texttt{moyen}/\texttt{aise}), \texttt{informe} (bool),
+\texttt{dernier\_prix\_recu}, \texttt{volume\_vendu\_recolte} &
+\texttt{production\_base} (kg/campagne), \texttt{besoin\_cash}
+(FCFA/sem), \texttt{cout\_prod} (120 FCFA/kg) \\
+\texttt{acheteur} & \texttt{marche\_ref}, \texttt{stock} (kg),
+\texttt{tresorerie} & \texttt{demande\_hebdo} (120--190 kg/sem),
+\texttt{budget\_semaine} \\
+\texttt{trader} & \texttt{ia} (bool), \texttt{profil\_llm},
+\texttt{marche\_dest}, \texttt{hist\_dest}, \texttt{cout\_moyen\_stock},
+\texttt{invendu\_consecutif}, \texttt{marge\_cible},
+\texttt{fraction\_capital}, \texttt{taux\_destockage} &
+\texttt{delai\_info} (4 sem. trad / 0 sem. IA),
+\texttt{tresorerie\_initiale} (2 200 000 FCFA) \\
+\texttt{marche} & \texttt{prix\_courant} (FCFA/kg),
+\texttt{volume\_semaine} (kg), \texttt{historique\_prix} & \texttt{nom},
+\texttt{est\_production}, \texttt{dist\_prod\_km} (0 / 180 / 230 km) \\
+\texttt{route} & \texttt{flux\_semaine} (kg) & \texttt{origine},
+\texttt{destination}, \texttt{distance\_km} \\
+\texttt{regulateur\_sonagess} & \texttt{stock} (kg),
+\texttt{offre\_ouaga}, \texttt{offre\_bobo} &
+\texttt{prix\_social\_sonagess} (220 FCFA/kg),
+\texttt{stock\_sonagess\_annuel} (25 000 kg) \\
+\end{longtable}
+
+\subsubsection{I.ii.c Facteurs exogènes}\label{i.ii.c-facteurs-exoguxe8nes}
+
+\begin{itemize}
+\tightlist
+\item
+  Saisonnalité agricole (\texttt{recolte} : semaines 0--11 ;
+  \texttt{post\_recolte} : 12--33 ; \texttt{soudure} : 34--51).
+\item
+  Chocs exogènes : \texttt{choc\_rendement} (ex. \ensuremath{-}30 \% en \texttt{S3}),
+  \texttt{choc\_transport} (ex. +50 \% simulant l'insécurité routière
+  documentée dans les bulletins PAM--SONAGESS).
+\end{itemize}
+
+\subsubsection{I.ii.d Espace}\label{i.ii.d-espace}
+
+Espace stylisé \textbf{spatialement explicite} (monde de 100 \ensuremath{\times} 100 m
+dans GAMA) représentant un graphe en étoile : Boucle du Mouhoun
+\texttt{\{20,\ 50\}} reliée à Bobo-Dioulasso \texttt{\{64,\ 18\}} (180
+km) et Ouagadougou \texttt{\{82,\ 74\}} (230 km). Les \texttt{trader} se
+déplacent visuellement entre \texttt{m\_prod} et \texttt{marche\_dest}
+via le \texttt{skill:\ {[}moving{]}}.
+
+\subsubsection{I.ii.e Résolutions temporelle et
+spatiale}\label{i.ii.e-ruxe9solutions-temporelle-et-spatiale}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Pas de temps :} 1 cycle = 1 semaine.\\
+\item
+  \textbf{Horizon :} \texttt{duree\_sim} = 104 semaines (2 campagnes
+  agricoles complètes, début en octobre).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{I.iii Process overview and scheduling (Processus et
+ordonnancement)}\label{i.iii-process-overview-and-scheduling-processus-et-ordonnancement}
+
+L'ordonnancement est séquentiel entre phases et aléatoire
+(\texttt{shuffle(...)}) à l'intérieur de chaque phase
+(\texttt{reflex\ semaine} dans \texttt{MarcheMais.gaml}) :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pour cycle = 0 .. 103 :}
+\NormalTok{  1. saison\_courante \textless{}{-} determiner\_saison(cycle mod 52)}
+\NormalTok{  2. si recolte (sem\_an \textless{} 12) : chaque producteur (shuffle) {-}\textgreater{} recolter()}
+\NormalTok{     si actif\_sonagess et debut nouvelle campagne : reg\_sonagess.stock \textless{}{-} stock\_sonagess\_annuel}
+\NormalTok{  3. chaque producteur (shuffle) {-}\textgreater{} decider\_vente()}
+\NormalTok{     chaque trader (shuffle) {-}\textgreater{} decider\_achat\_amont()}
+\NormalTok{     chaque acheteur local (shuffle) {-}\textgreater{} decider\_achat()}
+\NormalTok{  4. m\_prod.compenser(vendeurs = producteurs, demandeurs = traders + acheteurs locaux)}
+\NormalTok{  5. chaque trader (shuffle) {-}\textgreater{} decider\_vente\_aval() ; maj flux\_semaine sur route ; goto marche\_dest}
+\NormalTok{  6. chaque acheteur urbain (shuffle) {-}\textgreater{} decider\_achat()}
+\NormalTok{     si actif\_sonagess : reg\_sonagess.intervenir()}
+\NormalTok{  7. m\_ouaga.compenser(...) puis m\_bobo.compenser(...)}
+\NormalTok{  8. mises à jour post{-}marché :}
+\NormalTok{     {-} acteur.conserver() (pertes de stockage)}
+\NormalTok{     {-} producteur.apprendre()}
+\NormalTok{     {-} acheteur.consommer()}
+\NormalTok{     {-} marche.historique\_prix += prix\_courant}
+\NormalTok{     {-} trader : maj hist\_dest, invendu\_consecutif, goto m\_prod}
+\NormalTok{     {-} maj moyennes glissantes annuelles (52 semaines)}
+\NormalTok{  9. enregistrer\_sorties() {-}\textgreater{} CSV hebdo, et en fin de simulation CSV prod et traders}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{II. Design Concepts (Concepts de conception
+ODD+D)}\label{ii.-design-concepts-concepts-de-conception-oddd}
+
+\subsection{II.i Fondements théoriques et
+empiriques}\label{ii.i-fondements-thuxe9oriques-et-empiriques}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{II.i.a Concepts généraux :} Enchère double simplifiée
+  (\emph{clearing} par tri croissant des offres et décroissant des
+  demandes), arbitrage spatial (loi du prix unique sous coûts de
+  transport), asymétrie d'information et contrainte de liquidité
+  paysanne.
+\item
+  \textbf{II.i.b Hypothèses de décision :} Rationalité limitée
+  (\emph{bounded rationality}) pour les producteurs et acheteurs ;
+  heuristiques à règles vs politiques pré-calculées issues de LLMs pour
+  les traders IA.
+\item
+  \textbf{II.i.c Justification du choix des modèles de décision :}
+  Modélisation orientée motifs (\emph{Pattern-Oriented Modeling}) et
+  reproductibilité scientifique (les tables Multi-LLM figent la
+  politique apprise hors-ligne sur 81 états discrets et permettent 20
+  réplicats contrôlés par scénario).
+\item
+  \textbf{II.i.d--e Sources des données empiriques :} 7 bulletins
+  conjoints PAM--SONAGESS (avril--août 2021, décembre 2022, janvier
+  2023) au niveau national (courbes mensuelles 2018--2022 et moyenne
+  quinquennale 2017--2021) et régional (tableau janvier 2023).
+\end{itemize}
+
+\subsection{II.ii Prise de décision
+individuelle}\label{ii.ii-prise-de-duxe9cision-individuelle}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{II.ii.a Sujets et objets :} Producteurs (prix de réserve et
+  quantité offerte), Acheteurs (prix d'offre et quantité demandée),
+  Traders (marge cible, fraction de capital engagée, taux de
+  déstockage), Régulateur SONAGESS (quantité sociale libérée).
+\item
+  \textbf{II.ii.b Rationalité :} Producteurs : couvrir
+  \texttt{besoin\_cash} puis valoriser le stock restant. Acheteurs :
+  maintenir 2 semaines de stock de sécurité. Traders : maximiser le
+  profit net sous contrainte de trésorerie et de rotation de stock.
+\item
+  \textbf{II.ii.c Mécanismes :} Équations paramétriques pour
+  producteurs/acheteurs/traders à règles ; table de correspondance
+  discrète à 81 états pour les traders LLM.
+\item
+  \textbf{II.ii.d Adaptation :} Adaptation dynamique aux prix courants,
+  au déficit de trésorerie (\texttt{urgence}), aux invendus consécutifs
+  (\texttt{decote}) et à l'état discret (\texttt{prix\_relatif},
+  \texttt{tendance}, \texttt{stock}, \texttt{saison}).
+\item
+  \textbf{II.ii.e Normes sociales :} Non modélisées explicitement
+  (captées indirectement par la solidarité/contrainte de vente en
+  récolte).
+\item
+  \textbf{II.ii.f--g Aspects spatiaux et temporels :} Coûts de transport
+  proportionnels à la distance (\texttt{dist\_prod\_km}), mémoire
+  glissante des prix (\texttt{hist\_dest}, 4 semaines de retard pour les
+  traditionnels) et horizon saisonnier.
+\item
+  \textbf{II.ii.h Incertitude :} Représentée par les tirages
+  stochastiques initiaux et l'ordre aléatoire d'exécution des échanges.
+\end{itemize}
+
+\subsection{II.iii Apprentissage}\label{ii.iii-apprentissage}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{II.iii.a--b :} Adaptation simple des anticipations de prix
+  (\texttt{producteur.apprendre} met à jour \texttt{dernier\_prix\_recu}
+  ; \texttt{trader} met à jour \texttt{hist\_dest} et
+  \texttt{cout\_moyen\_stock}). Pas d'apprentissage en ligne des poids
+  du LLM en cours de simulation.
+\end{itemize}
+
+\subsubsection{\texorpdfstring{II.iv Perception individuelle
+(\texttt{Sensing})}{II.iv Perception individuelle (Sensing)}}\label{ii.iv-perception-individuelle-sensing}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{II.iv.a--d :} Producteurs non informés : perçoivent uniquement
+  \texttt{m\_prod.prix\_courant} passé. Producteurs informés :
+  perçoivent les prix nets des deux villes. Traders traditionnels :
+  perçoivent \texttt{marche\_dest.prix\_courant} avec
+  \texttt{delai\_info\ =\ 4} semaines ; traders IA :
+  \texttt{delai\_info\ =\ 0}.
+\item
+  \textbf{II.iv.e Coûts d'information :} Modélisés implicitement via la
+  différence d'accès (\texttt{part\_informes\ =\ 0.30},
+  \texttt{delai\_info\ =\ 4} vs \texttt{0}) et les coûts hors-ligne de
+  requête LLM.
+\end{itemize}
+
+\subsection{II.v Prédiction
+individuelle}\label{ii.v-pruxe9diction-individuelle}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{II.v.a--c :} Les traders traditionnels extrapolent le dernier
+  prix perçu (retardé de 4 semaines, source d'erreur en phase de
+  retournement saisonnier). Les traders LLM utilisent l'état discret
+  \texttt{(prix\_relatif,\ tendance,\ stock,\ saison)} pour anticiper
+  l'opportunité d'achat/stockage.
+\end{itemize}
+
+\subsection{II.vi Interaction}\label{ii.vi-interaction}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{II.vi.a--d :} Interactions \textbf{indirectes} médiées par les
+  trois marchés (\texttt{compenser}) et le réseau routier
+  (\texttt{route}). Aucune communication directe inter-agents.
+\end{itemize}
+
+\subsection{II.vii Collectifs}\label{ii.vii-collectifs}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{II.vii.a--b :} Groupes imposés par attributs : classes de
+  producteurs (\texttt{pauvre}, \texttt{moyen}, \texttt{aise}), statut
+  d'information (\texttt{informe}), et profils de traders
+  (\texttt{trad}, \texttt{regle}, \texttt{llm\_1..3},
+  \texttt{ensemble}).
+\end{itemize}
+
+\subsection{II.viii
+Hétérogénéité}\label{ii.viii-huxe9tuxe9roguxe9nuxe9ituxe9}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{II.viii.a--b :} Forte hétérogénéité paramétrique (dotations de
+  production, besoins de trésorerie, accès à l'information) et cognitive
+  (règles heuristiques vs 3 familles de LLMs vs comité Ensemble).
+\end{itemize}
+
+\subsection{II.ix Stochasticité}\label{ii.ix-stochasticituxe9}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{II.ix.a :} Tirage de la classe et de la
+  \texttt{production\_base} (loi normale tronquée), attribution de
+  \texttt{informe} (Bernoulli), positionnement spatial local, et ordre
+  de passage (\texttt{shuffle}) à chaque phase. Contrôlée par
+  \texttt{graine} explicite.
+\end{itemize}
+
+\subsection{II.x Observation}\label{ii.x-observation}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{II.x.a--b :} Exports CSV automatiques à chaque pas
+  (\texttt{hebdo\_*.csv}) et en fin de simulation (\texttt{prod\_*.csv},
+  \texttt{traders\_*.csv}), complétés en GUI par 4 affichages/graphiques
+  et 5 moniteurs temps réel.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{III. Details (Détails
+d'implémentation)}\label{iii.-details-duxe9tails-dimpluxe9mentation}
+
+\subsection{III.i Implementation
+Details}\label{iii.i-implementation-details}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{III.i.a :} Implémenté en \textbf{GAML (GAMA 2025.6.4)}
+  (\texttt{gama/models/MarcheMais.gaml}) et analysé sous \textbf{Python
+  3.12} (\texttt{python/extraire\_donnees\_bulletins.py},
+  \texttt{python/genere\_tables\_llm.py},
+  \texttt{python/01\_donnees\_entree.ipynb},
+  \texttt{python/02\_analyse\_resultats.ipynb}).
+\item
+  \textbf{III.i.b :} Dossier complet autonome
+  \texttt{projet\_marche\_mais/} avec \texttt{README.md} et
+  \texttt{requirements.txt}.
+\end{itemize}
+
+\subsection{III.ii Initialization}\label{iii.ii-initialization}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{III.ii.a--c :} À \(t = 0\) (début octobre), 150 producteurs
+  (50 \% pauvres, 35 \% moyens, 15 \% aisés ; 30 \% informés ; stock nul
+  ; trésorerie = \(2 \times \text{besoin\_cash}\)), 50 acheteurs (stock
+  initial \(= 1{,}5 \times \text{demande\_hebdo}\)), 10 traders
+  (trésorerie initiale \(= 2\,200\,000\) FCFA, \texttt{hist\_dest}
+  pré-rempli à \texttt{prix\_initial}), prix initiaux calibrés sur
+  PAM--SONAGESS : 195 (Boucle du Mouhoun), 238 (Bobo-Dioulasso), 255
+  FCFA/kg (Ouagadougou).
+\end{itemize}
+
+\subsection{III.iii Input Data}\label{iii.iii-input-data}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{gama/includes/prix\_mais\_hebdo.csv} : série de référence
+  hebdomadaire (104 semaines) interpolée depuis les courbes vectorielles
+  des bulletins PAM--SONAGESS (moyenne 5 ans 2017--2021) et calibrée sur
+  les niveaux régionaux de janvier 2023.
+\item
+  \texttt{gama/includes/table\_decisions\_llm.csv} : table des 81 états
+  \ensuremath{\times} 4 profils (\texttt{llm\_1}, \texttt{llm\_2}, \texttt{llm\_3},
+  \texttt{ensemble}) générée via OpenRouter.
+\item
+  Pour limiter les coûts en développement, le profil NVIDIA du
+  générateur utilise \texttt{nvidia/nemotron-3.5-super-vl:free}
+  (gratuit) ; il remplace le profil Google/Gemini payant. Les
+  identifiants configurés et réellement servis sont consignés dans
+  \texttt{results/journal\_multi\_llm.jsonl}.
+\end{itemize}
+
+\subsection{III.iv Submodels \&
+Paramètres}\label{iii.iv-submodels-paramuxe8tres}
+
+\subsubsection{III.iv.a Équations des
+sous-modèles}\label{iii.iv.a-uxe9quations-des-sous-moduxe8les}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Producteur (\texttt{decider\_vente}) :}\\
+  \(\text{ref} = 0{,}55\, p_{\text{local}} + 0{,}45 \max(p_{\text{local}}, \max_v(p_v - c_{\text{tr},v}) \times 0{,}92)\)
+  si informé, sinon \(p_{\text{local}}\).\\
+  \(\text{urgence} = \min(0{,}28,\, -\text{trésorerie}/(4\,\text{besoin\_cash}))\)
+  si trésorerie \(< 0\).\\
+  \(p_{\text{offre}} = \max(1{,}10\, c_{\text{prod}},\, \text{ref} \cdot f_{\text{saison}} \cdot (1 - \text{urgence}))\).
+\item
+  \textbf{Acheteur (\texttt{decider\_achat}) :}\\
+  \(\text{cible} = 2\,\text{demande\_hebdo}\),
+  \(\text{manque} = \max(0, \text{cible} - \text{stock})\),\\
+  \(p_{\text{demande}} = \min(320,\, p_{\text{marché}} \cdot (1 + 0{,}14\,\text{manque}/\text{cible}))\).
+\item
+  \textbf{Trader (\texttt{decider\_achat\_amont},
+  \texttt{decider\_vente\_aval}) :}\\
+  \(p_{\text{demande,amont}} = p_{\text{dest,perçu}} \cdot (1 - m) - c_{\text{tr}}\),
+  quantité
+  \(= (\text{trésorerie} \cdot f_{\text{cap}}) / p_{\text{demande,amont}}\).\\
+  \(q_{\text{offre,aval}} = \text{stock} \cdot \tau_{\text{destock}}\),
+  avec décote progressive de 4 \% par semaine d'invendu consécutif
+  (plafonnée à 22 \%).
+\item
+  \textbf{Compensation (\texttt{marche.compenser}) :}\\
+  Appariement trié offre croissante / demande décroissante tant que
+  \(p_{\text{demande}} \ge p_{\text{offre}}\) au prix moyen
+  \((p_{\text{offre}}+p_{\text{demande}})/2\). Si volume nul,
+  tâtonnement modéré de \(\pm 1\%\) à \(\pm 1{,}5\%\) selon le
+  déséquilibre offre/demande, borné dans \([100, 550]\) FCFA/kg.
+\end{itemize}
+
+\subsubsection{III.iv.b Table des paramètres et
+statuts}\label{iii.iv.b-table-des-paramuxe8tres-et-statuts}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Paramètre
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valeur de base
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unité
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Statut
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{nb\_producteurs} & 150 & agents & Hypothèse stylisée \\
+Répartition classes (\texttt{pauvre}/\texttt{moyen}/\texttt{aise}) & 50
+/ 35 / 15 & \% & Hypothèse \\
+\texttt{production\_base} & 1 800 / 3 800 / 8 500 & kg/campagne &
+Calibré (offre \ensuremath{\approx} demande) \\
+\texttt{besoin\_cash} & 6 000 / 11 000 / 18 000 & FCFA/semaine &
+Hypothèse \\
+\texttt{cout\_prod} & 120 & FCFA/kg & Hypothèse \\
+\texttt{demande\_hebdo} (Ouaga / Bobo / Local) & 190 / 165 / 120 &
+kg/semaine & Calibré (offre \ensuremath{\approx} demande) \\
+\texttt{nb\_traders} / \texttt{tresorerie\_initiale} & 10 / 2 200 000 &
+agents / FCFA & Hypothèse \\
+\texttt{dist\_prod\_km} (Prod / Bobo / Ouaga) & 0 / 180 / 230 & km &
+Géographie Burkina Faso \\
+\texttt{cout\_transport\_km} & 0,14 & FCFA/kg/km & Calibré
+(\textasciitilde25--32 FCFA/kg) \\
+\texttt{delai\_info} (traditionnel / IA) & 4 / 0 & semaines & Hypothèse
+centrale \\
+\texttt{perte\_stockage} & 0,003 & /semaine & Hypothèse \\
+\texttt{part\_informes} & 0,30 & ratio & Hypothèse \\
+\texttt{duree\_recolte} / \texttt{duree\_sim} & 12 / 104 & semaines &
+Calendrier agricole / choix \\
+\end{longtable}
+
+\section{Références}
+\begin{thebibliography}{9}
+\bibitem{grimm2010}
+Grimm, V., Berger, U., DeAngelis, D. L., Polhill, J. G., Giske, J., et Railsback, S. F. (2010).
+\emph{The ODD protocol: A review and first update}.
+Ecological Modelling, 221(23), 2760--2768.
+\url{https://doi.org/10.1016/j.ecolmodel.2010.08.019}
+
+\bibitem{mueller2013}
+Müller, B., Bohn, F., Dreßler, G., Groeneveld, J., Klassert, C., Martin, R., Schlüter, M., Schulze, J., Weise, H., et Schwarz, N. (2013).
+\emph{Describing human decisions in agent-based models -- ODD + D, an extension of the ODD protocol}.
+Environmental Modelling \& Software, 48, 37--48.
+\url{https://doi.org/10.1016/j.envsoft.2013.06.003}
+
+\bibitem{pamsonagess}
+PAM et SONAGESS. Bulletins conjoints de suivi des marchés au Burkina Faso, notamment août 2021, décembre 2022 et janvier 2023.
+Archives : \url{https://sonagess.bf/?page_id=239}
+\end{thebibliography}
+
+\end{document}

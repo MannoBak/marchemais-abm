@@ -50,9 +50,9 @@ Toutes les campagnes principales utilisent les graines 101 à 120, sauf le test 
 | `Batch_S2_LLM` | Part IA 0,1, 0,3 ou 0,5 ; cinq modes IA | 20 graines | Comparaison règles, profils LLM individuels, ensemble et mélange hétérogène. |
 | `Batch_S3_Choc` | Part IA 0, 0,3 ou 0,5 ; mode règles ou ensemble ; choc de rendement −30 % ; choc transport 0 ou +50 % | 20 graines | Robustesse sous choc combiné. |
 | `Batch_S4_SONAGESS` | Part IA 0, 0,3 ou 0,5 ; mode règles ou ensemble ; choc de rendement −30 % ; SONAGESS activée | 20 graines | Interaction entre intermédiaires IA et régulation publique. |
-| `Batch_Sensibilite` | Coût transport, part informée et perte de stockage, chacun à −20 %, base, +20 % | 10 graines | Sensibilité univariée des paramètres retenus. |
+| `Batch_Sensibilite` | Coût transport, part informée et perte de stockage, chacun à −20 %, base, +20 % | 10 graines | Sensibilité factorielle et interactions entre paramètres. |
 
-Le nombre théorique de combinaisons est de 6 pour le test de calibration, 80 pour `Batch_S0_S1`, 300 pour `Batch_S2_LLM`, 120 pour `Batch_S3_Choc`, 120 pour `Batch_S4_SONAGESS` et 270 pour `Batch_Sensibilite`, soit 896 exécutions si toutes les combinaisons s’exécutent.
+Le nombre théorique de combinaisons est de 6 pour le test de calibration, 80 pour `Batch_S0_S1`, 300 pour `Batch_S2_LLM`, 240 pour `Batch_S3_Choc`, 120 pour `Batch_S4_SONAGESS` et 270 pour `Batch_Sensibilite`, soit 1 016 exécutions si toutes les combinaisons s’exécutent. `Batch_Sensibilite` croise les trois niveaux de chacun des trois paramètres (plan factoriel 3 × 3 × 3), avec 10 graines par combinaison.
 
 ## Générer ou mettre à jour les décisions LLM
 

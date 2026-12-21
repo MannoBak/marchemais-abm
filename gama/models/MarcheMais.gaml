@@ -336,6 +336,13 @@ global {
 	action enregistrer_sorties {
 		string
 		tag_run <- scenario_nom + "_ia" + int(round(part_ia * 100)) + "_" + mode_ia + "_cr" + int(round(-choc_rendement * 100)) + "_ct" + int(round(choc_transport * 100)) + "_s" + graine;
+		// Les parametres de sensibilite doivent apparaitre dans le nom de sortie :
+		// sinon les 27 combinaisons ecrasent leurs fichiers entre elles par graine.
+		if (scenario_nom = "OAT_sens") {
+			tag_run <- tag_run + "_cout" + int(round(cout_transport_km * 1000))
+				+ "_info" + int(round(part_informes * 100))
+				+ "_perte" + int(round(perte_stockage * 10000));
+		}
 		string f_hebdo <- dossier_sortie + "hebdo_" + tag_run + ".csv";
 		list<trader> t_ia <- trader where (each.ia);
 		list<trader> t_trad <- trader where (!each.ia);
@@ -934,7 +941,7 @@ experiment Batch_S4_SONAGESS type: batch repeat: 1 keep_seed: true until: (cycle
 	parameter "scenario_nom" var: scenario_nom among: ["S4_sonagess"];
 }
 
-// --- Expérience Batch 5 : Analyse de sensibilité OAT (+/- 20%) ---
+// --- Expérience Batch 5 : Analyse factorielle de sensibilité (+/- 20%) ---
 experiment Batch_Sensibilite type: batch repeat: 1 keep_seed: true until: (cycle >= duree_sim) {
 	parameter "graine" var: graine among: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110];
 	parameter "part_ia" var: part_ia among: [0.3];

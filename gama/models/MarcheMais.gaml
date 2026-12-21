@@ -294,7 +294,11 @@ global {
 		}
 
 		// 7. Mises à jour post-marché : conservation (pertes), consommation, apprentissage, historiques
-		ask acteur {
+		ask producteur {
+			do conserver;
+		}
+
+		ask trader {
 			do conserver;
 		}
 
@@ -339,10 +343,9 @@ global {
 		// Les parametres de sensibilite doivent apparaitre dans le nom de sortie :
 		// sinon les 27 combinaisons ecrasent leurs fichiers entre elles par graine.
 		if (scenario_nom = "OAT_sens") {
-			tag_run <- tag_run + "_cout" + int(round(cout_transport_km * 1000))
-				+ "_info" + int(round(part_informes * 100))
-				+ "_perte" + int(round(perte_stockage * 10000));
+			tag_run <- tag_run + "_cout" + int(round(cout_transport_km * 1000)) + "_info" + int(round(part_informes * 100)) + "_perte" + int(round(perte_stockage * 10000));
 		}
+
 		string f_hebdo <- dossier_sortie + "hebdo_" + tag_run + ".csv";
 		list<trader> t_ia <- trader where (each.ia);
 		list<trader> t_trad <- trader where (!each.ia);

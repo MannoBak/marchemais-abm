@@ -217,7 +217,7 @@ engagements de capital et stratégies de déstockage distincts des agents
 Le modèle est jugé empiriquement réaliste s'il reproduit quatre motifs
 stylisés (\emph{Pattern-Oriented Modeling}) : - \textbf{P1 :} Baisse des
 prix à la récolte (octobre--décembre) et hausse en période de soudure
-(juin--septembre), corrélée à l'indice saisonnier PAM--SONAGESS ; -
+(phase entre l’épuisement des réserves alimentaires d’une récolte et l’arrivée de la suivante : juin--septembre), corrélée à l'indice saisonnier PAM--SONAGESS ; -
 \textbf{P2 :} Ventes plus précoces (forte part des ventes pendant la
 récolte) et à prix moindre pour les producteurs contraints
 financièrement (\texttt{pauvre}) ; - \textbf{P3 :} Écart de prix positif
@@ -383,7 +383,7 @@ L'ordonnancement est séquentiel entre phases et aléatoire
 \NormalTok{     si actif\_sonagess : reg\_sonagess.intervenir()}
 \NormalTok{  7. m\_ouaga.compenser(...) puis m\_bobo.compenser(...)}
 \NormalTok{  8. mises à jour post{-}marché :}
-\NormalTok{     {-} acteur.conserver() (pertes de stockage)}
+\NormalTok{     {-} producteur.conserver() et trader.conserver() (pertes de stockage)}
 \NormalTok{     {-} producteur.apprendre()}
 \NormalTok{     {-} acheteur.consommer()}
 \NormalTok{     {-} marche.historique\_prix += prix\_courant}
@@ -727,6 +727,51 @@ centrale \\
 \texttt{duree\_recolte} / \texttt{duree\_sim} & 12 / 104 & semaines &
 Calendrier agricole / choix \\
 \end{longtable}
+
+
+\section{R\'esultats des simulations}
+
+\subsection{Campagnes ex\'ecut\'ees et correction du stockage}
+Les six campagnes ont \`et\'e ex\'ecut\'ees avec GAMA 2025.6.4, pour un total de 1\,016 simulations : 6 de calibration, 80 pour S0/S1, 300 pour S2 Multi-LLM, 240 pour S3, 120 pour S4 et 270 pour la sensibilit\'e factorielle. Chaque sortie a \`et\'e r\'eg\'en\'er\'ee apr\`es correction de l'appel \`a la conservation des stocks.
+
+Le contr\^ole a r\'ev\'el\'e que l'action de conservation \`etait demand\'ee \`a la population m\`ere abstraite \texttt{acteur}. Elle est maintenant appliqu\'ee explicitement aux populations \texttt{producteur} et \texttt{trader}. Dans les 270 simulations factorielles, les pertes cumul\'ees sont comprises entre 65\,551 et 117\,335 kg par r\'eplication (moyenne : 90\,512 kg). Le taux de perte est donc bien actif dans les r\'esultats pr\'esent\'es ici.
+
+\subsection{Comparaison des modes Multi-LLM}
+Dans S2, l'\'ecart m\'edian entre le prix d'Ouagadougou et celui de la zone de production augmente avec la part des traders IA. Selon le mode de d\'ecision, il est de 49,2--52,9 FCFA/kg \`a 10\,\%, de 53,9--56,7 FCFA/kg \`a 30\,\% et de 58,2--62,9 FCFA/kg \`a 50\,\%. \`A 50\,\%, \texttt{llm\_3} pr\'esente l'\'ecart m\'edian le plus faible (58,2 FCFA/kg), tandis que \texttt{ensemble} atteint 62,9 FCFA/kg. Ces valeurs sont descriptives et d\'ependent des hypoth\`eses du mod\`ele.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/fig04_comparaison_regle_vs_llm.png}
+\caption{\'Ecart spatial de prix et volatilit\'e selon la part IA et le mode de d\'ecision. Chaque bo\^ite r\'esume les 20 graines du sc\'enario correspondant.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../../figures/fig05_inegalites_producteurs.png}
+\caption{Revenus des producteurs selon la classe et l'information, puis coefficient de Gini par part IA et mode. Le panneau des revenus agr\`ege les modes et parts IA repr\'esent\'es.}
+\end{figure}
+
+\subsection{Sensibilit\'e factorielle}
+Le plan croise trois valeurs du co\^ut de transport, de la part de producteurs inform\'es et du taux de perte de stockage (27 configurations, 10 graines chacune). Les figures 8 et 9 pr\'esentent les effets principaux appari\'es par graine et les interactions transport-information selon le niveau de perte de stockage. Les intervalles de la figure 8 sont des approximations \`a 95\,\%.
+
+Le co\^ut de transport est le facteur le plus influent parmi les indicateurs suivis : par rapport \`a 0,14 FCFA/kg/km, le niveau bas (0,112) r\'eduit l'\'ecart spatial moyen d'environ 13,2\,\% et augmente le revenu moyen d'environ 3,0\,\%; le niveau haut (0,168) augmente l'\'ecart spatial d'environ 13,2\,\% et r\'eduit le revenu moyen d'environ 2,5\,\%. La hausse de la part inform\'ee de 0,30 \`a 0,36 est associ\'ee \`a une hausse d'environ 1,6\,\% de l'\'ecart spatial et de 1,2\,\% du revenu moyen. La variation du taux de perte de stockage a des effets plus modestes dans ces indicateurs : \`a 0,0036 contre 0,003, l'\'ecart spatial augmente d'environ 0,4\,\% et la volatilit\'e d'environ 1,1\,\%.
+
+Ces effets sont des moyennes marginales descriptives sur les autres facteurs et les graines, non des estimations causales g\'en\'eralisables au march\'e r\'eel. Le mod\`ele reste stylis\'e et les param\`etres sont exploratoires.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/fig08_sensibilite_effets_principaux.png}
+\caption{Effets principaux factoriels : variations relatives aux niveaux centraux, appari\'ees sur les graines et les autres param\`etres.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/fig09_sensibilite_interactions.png}
+\caption{Interactions entre le co\^ut de transport et la part inform\'ee, aux trois niveaux du taux de perte de stockage. Les valeurs sont des variations en pourcentage par rapport \`a la configuration centrale.}
+\end{figure}
+
+\subsection{Validation saisonni\`ere et limites}
+La corr\'elation de Spearman entre l'indice saisonnier simul\'e du sc\'enario de r\'ef\'erence et la s\'erie PAM--SONAGESS est n\'egative ($\rho=-0,490$, $p=2,26\times10^{-4}$). La dynamique simul\'ee ne reproduit donc pas correctement la phase saisonni\`ere observ\'ee. Ce r\'esultat constitue une limite de validation importante : les conclusions pr\'ec\'edentes doivent \^etre interpr\'et\'ees comme des comparaisons internes au mod\`ele, et non comme une validation empirique du march\'e.
 
 \section{Références}
 \begin{thebibliography}{9}

@@ -22,6 +22,8 @@ Définir le dossier contenant `gama-headless.bat` si GAMA n’est pas à l’emp
 
 ```powershell
 $env:GAMA_HEADLESS_DIR = "$env:LOCALAPPDATA\Programs\Gama\headless"
+# La mémoire maximale Java utilisée par le lanceur batch (4G par défaut) :
+$env:GAMA_MEMORY = "4G"
 ```
 
 Lancer l’ensemble des expériences déclarées dans le script :

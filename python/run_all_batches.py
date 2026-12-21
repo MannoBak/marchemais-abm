@@ -22,6 +22,7 @@ GAMA_HEADLESS_DIR = Path(
 GAMA_TEMP_ROOT = Path(tempfile.gettempdir()) / "MarcheMaisGamaHeadless"
 GAMA_CONFIG_DIR = GAMA_TEMP_ROOT / "configuration"
 GAMA_WORKSPACE_DIR = GAMA_TEMP_ROOT / "workspace"
+GAMA_MEMORY = os.getenv("GAMA_MEMORY", "4G")
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 GAML_FILE = PROJECT_ROOT / "gama" / "models" / "MarcheMais.gaml"
 
@@ -45,7 +46,7 @@ def run_batch(exp_name: str) -> None:
     GAMA_CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     GAMA_WORKSPACE_DIR.mkdir(parents=True, exist_ok=True)
     cmd = [
-        "cmd", "/c", "gama-headless.bat",
+        "cmd", "/c", "gama-headless.bat", "-m", GAMA_MEMORY,
         "-ws", str(GAMA_WORKSPACE_DIR),
         "-configuration", str(GAMA_CONFIG_DIR),
         "-batch", exp_name, str(GAML_FILE),

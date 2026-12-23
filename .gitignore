@@ -6,6 +6,7 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+.vscode/
 
 # Métadonnées locales du workspace Eclipse/GAMA
 gama/.metadata/
@@ -18,7 +19,7 @@ gama/.gama_application_workspace
 results/runs/
 results/journal_multi_llm.jsonl
 
-# Fichiers intermédiaires LaTeX (le PDF final peut être conservé)
+# Fichiers intermédiaires LaTeX
 rapport/latex/*.aux
 rapport/latex/*.bbl
 rapport/latex/*.blg

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Si vous utilisez ce projet, veuillez citer le dépôt et le rapport ODD+D."
 title: "MarchéMais : simulation multi-agents du marché du maïs blanc au Burkina Faso"
 authors:
-  - name: Hermann
+  - name: Hermann BAKOUAN
 version: 0.1.0
 date-released: 2026-12-21
 type: software
